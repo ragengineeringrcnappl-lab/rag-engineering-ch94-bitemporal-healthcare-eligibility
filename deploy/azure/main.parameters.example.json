@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": {
+      "value": "ch94elig"
+    },
+    "location": {
+      "value": "<set-me>"
+    },
+    "backendImage": {
+      "value": "<set-me>"
+    },
+    "frontendImage": {
+      "value": "<set-me>"
+    },
+    "pgAdminLogin": {
+      "value": "chapter94admin"
+    },
+    "pgAdminPassword": {
+      "value": "<set-me-secret>"
+    },
+    "keyEncryptionSecret": {
+      "value": "<set-me-secret>"
+    },
+    "identitySecret": {
+      "value": "<set-me-secret>"
+    },
+    "enableAzureChat": {
+      "value": false
+    },
+    "enableAzureEmbeddings": {
+      "value": false
+    }
+  }
+}
