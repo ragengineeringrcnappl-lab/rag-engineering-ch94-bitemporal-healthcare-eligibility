@@ -1,0 +1,66 @@
+{
+  "_notice": "Demo principals for local runs only. DEMO_IDENTITY_ENABLED must be false in production.",
+  "principals": [
+    {
+      "sub": "ms-rivera",
+      "name": "Riya Rivera (member services)",
+      "roles": [
+        "member_service"
+      ],
+      "scopes": [
+        "member:M-1001",
+        "member:M-1002",
+        "network",
+        "benefit-public"
+      ],
+      "description": "Member services agent. Panel: members M-1001 and M-1002 only."
+    },
+    {
+      "sub": "ca-khan",
+      "name": "Omar Khan (claims auditor)",
+      "roles": [
+        "claims_auditor"
+      ],
+      "scopes": [
+        "member:*",
+        "network",
+        "benefit-public"
+      ],
+      "description": "Claims auditor. Reads all member history and the audit trail."
+    },
+    {
+      "sub": "pr-lopez",
+      "name": "Elena Lopez (provider relations)",
+      "roles": [
+        "provider_relations"
+      ],
+      "scopes": [
+        "network",
+        "benefit-public"
+      ],
+      "description": "Provider relations analyst. No member-level scopes."
+    },
+    {
+      "sub": "co-patel",
+      "name": "Anika Patel (compliance officer)",
+      "roles": [
+        "compliance_officer"
+      ],
+      "scopes": [],
+      "description": "Compliance officer. Reads the audit trail and approves erasure. Cannot query member coverage."
+    },
+    {
+      "sub": "ds-nguyen",
+      "name": "Minh Nguyen (data steward)",
+      "roles": [
+        "data_steward"
+      ],
+      "scopes": [
+        "member:*",
+        "network",
+        "benefit-public"
+      ],
+      "description": "Data steward. Records corrections and retractions, resolves conflicts, runs ingestion."
+    }
+  ]
+}

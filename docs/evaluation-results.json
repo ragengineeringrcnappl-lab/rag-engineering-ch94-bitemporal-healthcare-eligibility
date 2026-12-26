@@ -1,0 +1,264 @@
+{
+  "summary": {
+    "queries": 24,
+    "graph_accuracy": 1.0,
+    "graph_correct": 24,
+    "relational_accuracy_on_expected": 1.0,
+    "relational_correct": 24,
+    "relational_comparable_queries": 21,
+    "relational_agrees_with_graph": 21,
+    "errors": 0,
+    "graph_latency_ms": {
+      "p50": 13.6,
+      "p95": 20.9,
+      "mean": 14.4
+    },
+    "relational_latency_ms": {
+      "p50": 11.6,
+      "p95": 17.4,
+      "mean": 12.4
+    }
+  },
+  "rows": [
+    {
+      "id": "EQ-01",
+      "type": "in_network",
+      "principal": "ms-rivera",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 29.4,
+      "relational_ms": 23.0
+    },
+    {
+      "id": "EQ-02",
+      "type": "in_network",
+      "principal": "ms-rivera",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 16.7,
+      "relational_ms": 11.5
+    },
+    {
+      "id": "EQ-03",
+      "type": "in_network",
+      "principal": "ms-rivera",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 13.3,
+      "relational_ms": 15.6
+    },
+    {
+      "id": "EQ-04",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 18.1,
+      "relational_ms": 17.4
+    },
+    {
+      "id": "EQ-05",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 15.5,
+      "relational_ms": 13.5
+    },
+    {
+      "id": "EQ-06",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 20.9,
+      "relational_ms": 11.9
+    },
+    {
+      "id": "EQ-07",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 14.0,
+      "relational_ms": 16.4
+    },
+    {
+      "id": "EQ-08",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 14.1,
+      "relational_ms": 11.3
+    },
+    {
+      "id": "EQ-09",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 15.2,
+      "relational_ms": 11.2
+    },
+    {
+      "id": "EQ-10",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 13.2,
+      "relational_ms": 12.9
+    },
+    {
+      "id": "EQ-11",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "conflict_unresolved",
+      "graph_verdict": "conflict_unresolved",
+      "relational_verdict": "conflict_unresolved",
+      "graph_ms": 14.3,
+      "relational_ms": 12.7
+    },
+    {
+      "id": "EQ-12",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 13.9,
+      "relational_ms": 12.3
+    },
+    {
+      "id": "EQ-13",
+      "type": "in_network",
+      "principal": "ms-rivera",
+      "expected": "scope_denied",
+      "graph_verdict": "scope_denied",
+      "relational_verdict": "scope_denied",
+      "graph_ms": 8.2,
+      "relational_ms": 7.6
+    },
+    {
+      "id": "EQ-14",
+      "type": "in_network",
+      "principal": "pr-lopez",
+      "expected": "scope_denied",
+      "graph_verdict": "scope_denied",
+      "relational_verdict": "scope_denied",
+      "graph_ms": 7.9,
+      "relational_ms": 8.3
+    },
+    {
+      "id": "EQ-15",
+      "type": "benefit_coverage",
+      "principal": "ca-khan",
+      "expected": "covered",
+      "graph_verdict": "covered",
+      "relational_verdict": "covered",
+      "graph_ms": 15.8,
+      "relational_ms": 13.9
+    },
+    {
+      "id": "EQ-16",
+      "type": "benefit_coverage",
+      "principal": "ca-khan",
+      "expected": "covered",
+      "graph_verdict": "covered",
+      "relational_verdict": "covered",
+      "graph_ms": 13.2,
+      "relational_ms": 11.6
+    },
+    {
+      "id": "EQ-17",
+      "type": "benefit_coverage",
+      "principal": "ca-khan",
+      "expected": "not_covered",
+      "graph_verdict": "not_covered",
+      "relational_verdict": "not_covered",
+      "graph_ms": 12.7,
+      "relational_ms": 10.5
+    },
+    {
+      "id": "EQ-18",
+      "type": "authorization",
+      "principal": "ca-khan",
+      "expected": "authorized",
+      "graph_verdict": "authorized",
+      "relational_verdict": "authorized",
+      "graph_ms": 12.4,
+      "relational_ms": 12.1
+    },
+    {
+      "id": "EQ-19",
+      "type": "authorization",
+      "principal": "ca-khan",
+      "expected": "not_authorized",
+      "graph_verdict": "not_authorized",
+      "relational_verdict": "not_authorized",
+      "graph_ms": 12.7,
+      "relational_ms": 9.7
+    },
+    {
+      "id": "EQ-20",
+      "type": "authorization",
+      "principal": "ca-khan",
+      "expected": "authorized",
+      "graph_verdict": "authorized",
+      "relational_verdict": "authorized",
+      "graph_ms": 12.0,
+      "relational_ms": 11.3
+    },
+    {
+      "id": "EQ-21",
+      "type": "authorization",
+      "principal": "ca-khan",
+      "expected": "not_authorized",
+      "graph_verdict": "not_authorized",
+      "relational_verdict": "not_authorized",
+      "graph_ms": 12.2,
+      "relational_ms": 10.0
+    },
+    {
+      "id": "EQ-22",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "in_network",
+      "graph_verdict": "in_network",
+      "relational_verdict": "in_network",
+      "graph_ms": 12.5,
+      "relational_ms": 10.6
+    },
+    {
+      "id": "EQ-23",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 13.0,
+      "relational_ms": 10.6
+    },
+    {
+      "id": "EQ-24",
+      "type": "in_network",
+      "principal": "ca-khan",
+      "expected": "not_in_network",
+      "graph_verdict": "not_in_network",
+      "relational_verdict": "not_in_network",
+      "graph_ms": 13.8,
+      "relational_ms": 11.3
+    }
+  ]
+}

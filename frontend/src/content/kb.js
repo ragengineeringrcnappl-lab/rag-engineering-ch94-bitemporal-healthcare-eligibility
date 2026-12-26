@@ -1,0 +1,178 @@
+// Knowledge Base content: about, glossary, tools and frameworks, code walkthrough, and quizzes.
+// All data in the project is synthetic. No real health information is used.
+
+export const ABOUT = {
+  title: "Healthcare Eligibility and Coverage History Explorer",
+  summary:
+    "A coverage intelligence service for health-plan staff. It answers eligibility questions using two independent timelines: when a fact was true (valid time) and when the organisation recorded it (transaction time). Corrections and retractions are new rows, so the past can be reconstructed exactly. Chapter 94 of Complete RAG Engineering (temporal knowledge graphs and bitemporal RAG).",
+  goals: [
+    "Answer current and historical eligibility questions with an explicit service date.",
+    "Reconstruct what the system knew on a prior date, even after a later correction.",
+    "Preserve corrections and retractions as linked history, never as overwrites.",
+    "Join graph edges only when both edges are valid at the service date and known at the query time.",
+    "Surface ambiguous identities and overlapping contradictions instead of guessing.",
+  ],
+  personas: [
+    ["Member-service agent", "Answers questions for the members on their panel. Sees only those members."],
+    ["Claims auditor", "Reads every member's history, reconstructs past decisions, reads the audit trail."],
+    ["Provider relations analyst", "Checks network directory facts. Has no member-level access."],
+    ["Compliance officer", "Approves governed erasure and reads the audit trail. Cannot query coverage."],
+    ["Data steward", "Records corrections and retractions, resolves conflicts, runs ingestion."],
+  ],
+  acceptance: [
+    ["Valid time", "A historical query returns the effective relationship.", "ca-khan: M-1001 in network on 2025-06-01"],
+    ["Known as of", "A prior system state is reconstructed.", "ms-rivera: M-1001 on 2025-02-15, known 2025-02-01"],
+    ["Correction", "Current interpretation changes, prior knowledge does not.", "F-0001 superseded by F-0002"],
+    ["Retraction", "Visible and linked to the superseded fact.", "F-0012 retracted by F-0013"],
+    ["Temporal join", "Expired or not-yet-effective edges are rejected.", "F-0006 not yet effective, F-0007 expired"],
+    ["Identity", "Ambiguous references are surfaced.", "EDI-834:EDI-DUP-55 matches two members"],
+    ["Provenance", "Every answer has qualifiers and sources.", "evidence table on every answer"],
+    ["Scope", "No other member's neighbourhood is exposed.", "member-service panel test, traversal isolation test"],
+  ],
+  architecture: [
+    "React UI (nginx, host port 8203) calls two FastAPI services through /api/control and /api/data.",
+    "Control plane (host 8106): the bitemporal ledger writes, corrections, retractions, conflicts, erasure, audit.",
+    "Data plane (host 8107): LangGraph question workflow, temporal graph traversal, pgvector RAG, audit.",
+    "PostgreSQL 17 with pgvector (host 5443): append-only facts, events, audit, documents and chunks.",
+    "Embeddings: local hashing by default. Azure OpenAI text-embedding-3-large behind FF_AZURE_EMBEDDINGS_ENABLED.",
+  ],
+  verdicts: [
+    ["in_network / not_in_network", "Member enrolled in a plan and the provider is in network for that plan."],
+    ["covered / not_covered", "Member enrolled in a plan that includes the benefit."],
+    ["authorized / not_authorized", "An approved authorisation is effective, not retracted, not superseded."],
+    ["conflict_unresolved", "Overlapping contradictory facts sit on the answer path. Routed to a steward."],
+    ["ambiguous / not_found / erased", "The reference is not one record. Nothing is answered."],
+    ["scope_denied", "The caller's role or member scope does not allow this question."],
+  ],
+};
+
+export const GLOSSARY = [
+  ["Valid time", "When a fact was true in the real world. Stored as dates: valid_from (inclusive) and valid_to (exclusive; empty means open)."],
+  ["Transaction time", "When the system recorded or believed a version. Stored as timestamps: recorded_from and recorded_to."],
+  ["Bitemporal", "Storing both timelines so a question can be asked about a service date as known at any instant."],
+  ["Known as of", "The transaction-time instant a question is answered against. Defaults to now."],
+  ["Service date", "The valid-time date a question is about, for example the date a visit took place."],
+  ["Fact", "A time-stamped relationship: subject, predicate, object, value, two intervals, source and version, access scope."],
+  ["Predicate", "The relationship type: enrolled_in, in_network_with, includes_benefit, authorized_for."],
+  ["Supersedes", "A correction or retraction row points at the version it replaces. The replaced version is kept."],
+  ["Correction", "A new version with changed fields. The old version's transaction-time interval is closed once."],
+  ["Retraction", "A new row that marks a fact as no longer in effect. It links to the retracted fact."],
+  ["Append-only", "Rows are never updated or deleted in content. A database trigger rejects other changes."],
+  ["Temporal join", "An edge joins a path only if it is valid at the service date and known at the query time."],
+  ["Rejected edge", "A candidate edge that failed the temporal join. Each carries a reason such as expired."],
+  ["Functional predicate", "A predicate where two values cannot both be true for overlapping valid time (enrolled_in, authorized_for)."],
+  ["Conflict", "Two functional facts that disagree and overlap in valid time. Derived from the ledger, not stored."],
+  ["Identity resolution", "Mapping a source reference (SOURCE:ALIAS) or canonical ID to exactly one entity. Ambiguity is reported."],
+  ["Access scope", "A label on each fact: member:<id>, network, or benefit-public. Callers hold scopes."],
+  ["Crypto-erasure", "Deleting a member's key so their encrypted identifiers become unreadable. Ledger rows remain."],
+  ["Pseudonymous ID", "A member identifier with no name attached. History keeps it after erasure."],
+  ["Graph traversal", "Walking fixed path specifications from the member through plans, providers and benefits."],
+  ["RAG", "Retrieval-augmented generation: passages are retrieved first, then cited in the answer."],
+  ["Effective window", "The date range over which a document applies. Retrieval filters on it using the service date."],
+  ["pgvector", "PostgreSQL extension for vector columns and nearest-neighbour search (HNSW index here)."],
+  ["LangGraph", "A library for stateful workflows as graphs. Each node here is one agent module."],
+  ["Relational baseline", "The same question as one SQL self-join. Used to compare against the graph engine."],
+  ["Synthetic data", "Invented people, plans and providers. Used for teaching and tests. No real health data."],
+];
+
+export const TOOLS = [
+  ["Python 3.12", "All backend services and tests", "backend/app, backend/tests"],
+  ["FastAPI", "HTTP APIs, dependency injection, OpenAPI and Swagger", "app/control_plane/api.py, app/data_plane/api.py"],
+  ["Pydantic v2", "Request and response models with field descriptions", "app/models.py"],
+  ["PostgreSQL 17", "Ledger, events, audit, documents, identity tables", "app/db/schema.sql"],
+  ["pgvector", "Vector column (1536 dimensions) and HNSW cosine index", "app/db/schema.sql, app/db/repository.py"],
+  ["psycopg 3 and psycopg-pool", "Database driver and connection pool with dict rows", "app/bootstrap.py, app/db/pg_ledger.py"],
+  ["LangGraph", "Workflow graph for one question, with conditional halts", "app/workflows/temporal_query_graph.py"],
+  ["LangChain core", "Embeddings interface", "app/llm/embeddings.py"],
+  ["LangChain text splitters", "Recursive chunking before embedding", "app/ingestion/chunking.py"],
+  ["langchain-openai", "Azure OpenAI embeddings and chat (behind flags)", "app/llm/embeddings.py, app/llm/answerer.py"],
+  ["cryptography (Fernet)", "Per-member encryption and key wrapping for erasure", "app/security/erasure.py"],
+  ["HMAC-SHA256", "Signed bearer tokens and keyed alias hashes", "app/security/tokens.py, app/security/erasure.py"],
+  ["React 18", "Single-page UI, hooks for state and animation", "frontend/src"],
+  ["Vite 5", "Development server and production build", "frontend/vite.config.js"],
+  ["Plain CSS and SVG", "Animations, timelines and the path graph without a chart library", "frontend/src/styles.css, components"],
+  ["nginx 1.27", "Serves the UI and proxies /api/control and /api/data", "frontend/nginx.conf"],
+  ["Docker and Docker Compose", "One-command local stack with health checks", "docker-compose.yml, backend/Dockerfile"],
+  ["pytest", "Unit tests offline and live end-to-end tests", "backend/tests"],
+  ["Playwright", "Screenshots of the running UI for the README", "scripts/take_screenshots.py"],
+  ["Azure Container Apps, PostgreSQL Flexible Server, Azure OpenAI", "Deployment target (Bicep, not validated here)", "deploy/azure/main.bicep"],
+];
+
+export const CODE_GUIDE = {
+  intro:
+    "One request, followed through the files: a member-service agent asks whether PRV-101 was in network for M-1001 on 2025-02-15, as known on 2025-02-01.",
+  steps: [
+    ["1. Sign-in and token", "frontend/src/App.jsx calls control POST /v1/auth/login. control/api.py issues an HMAC token (security/tokens.py) with roles and scopes (security/access.py)."],
+    ["2. HTTP entry", "frontend/src/pages/Ask.jsx posts to /api/data/v1/temporal-query. data_plane/api.py verifies the token, checks the query role and builds the workflow state."],
+    ["3. Workflow", "workflows/temporal_query_graph.py runs the nodes in order: identity, access_scope, temporal_graph, conflicts, retrieval, answer, provenance, audit."],
+    ["4. Identity", "agents/identity_agent.py resolves M-1001 and PRV-101. A reference that matches two records returns ambiguous and halts the workflow."],
+    ["5. Scope", "agents/access_scope_agent.py checks the query role and that M-1001 is in the caller's member scope. A denial halts the workflow with no evidence."],
+    ["6. Temporal graph", "agents/temporal_graph_agent.py runs temporal/graph.py twice: as known on 2025-02-01 and now. Each edge passes temporal/model.py join_rejection() on both timelines."],
+    ["7. Conflicts", "agents/conflict_agent.py uses temporal/conflicts.py to find overlapping contradictions that touch the path and overlap the service date."],
+    ["8. Retrieval", "agents/retrieval_agent.py embeds the question (llm/embeddings.py) and calls db/repository.py search_chunks, which filters on the effective window and scope."],
+    ["9. Answer", "agents/answer_agent.py decides the verdict (workflows/verdicts.py), writes the qualifiers, and adds a benefit-rule excerpt through llm/answerer.py."],
+    ["10. Provenance", "agents/provenance_agent.py builds evidence, the version timeline, the rejected edges and the graph for the UI."],
+    ["11. Audit", "agents/audit_agent.py writes one audit row with a SHA-256 of the question, never the text (db/repository.py record_audit)."],
+    ["12. Writes", "A steward's correction goes through control/api.py to agents/correction_agent.py, then temporal/rules.py validates it and db/pg_ledger.py inserts the new version and closes the old one in one transaction."],
+  ],
+  invariants: [
+    "The database trigger in db/schema.sql permits exactly one change to a fact: closing recorded_to from NULL once.",
+    "Traversal never joins a member's edge to another member, and never reports rows the caller cannot read.",
+    "A verdict is never chosen between conflicting facts. Conflicts are routed to a steward.",
+  ],
+};
+
+export const QUIZZES = {
+  about: {
+    title: "About this Project",
+    questions: [
+      { question: "Why does the system keep two timelines?", options: ["To store two copies of the same date", "To separate when a fact was true from when the system recorded it", "To speed up queries", "To match a legal requirement only"], answer: 1, explain: "Valid time answers when it was true; transaction time answers what the system believed then. Both are needed to answer 'what did we know on X about Y'." },
+      { question: "What does a correction do to the old version?", options: ["Deletes it", "Overwrites its values", "Closes its transaction-time interval once and keeps the row", "Moves it to an archive table"], answer: 2, explain: "The row stays. Only recorded_to is set, once, by the trigger-protected update." },
+      { question: "Which member can the member-service agent Ask about?", options: ["Any member", "Only members in its panel", "Only members with an open claim", "Only members of its tenant's partner universities"], answer: 1, explain: "Its member scopes are the panel. Anything else is scope_denied with no evidence." },
+      { question: "What is the 'current corrected view'?", options: ["The first answer ever given", "The answer using everything recorded now", "The answer from the cache", "The answer from the Azure deployment"], answer: 1, explain: "It is computed with transaction time set to now, so later corrections and retractions apply." },
+      { question: "What happens when two plan enrolments overlap for one member?", options: ["The newer one silently wins", "The system picks the longer one", "The answer is conflict_unresolved and a steward is routed the case", "The member is deleted"], answer: 2, explain: "The system does not guess. Overlapping contradictions on functional predicates are routed to a data steward." },
+      { question: "What does crypto-erasure remove?", options: ["All ledger rows", "The member's key, aliases and encrypted name", "The audit trail", "The benefit documents"], answer: 1, explain: "Ledger and audit rows remain, linked only to the pseudonymous ID, so past decisions stay explainable." },
+      { question: "Why is the project built on synthetic data?", options: ["Because real health data cannot be used in a lab", "Because the algorithms need fake names", "Because it is faster", "Because the Azure services do not accept real data"], answer: 0, explain: "The project teaches the architecture. Real health information is out of scope for a learning repository." },
+      { question: "Which deployment target does the Bicep describe?", options: ["A single VM", "Azure Container Apps, PostgreSQL Flexible Server and Azure OpenAI", "Kubernetes on premises", "A serverless function"], answer: 1, explain: "deploy/azure/main.bicep describes that layout. It is not validated in this repository." },
+    ],
+  },
+  glossary: {
+    title: "Term Glossary",
+    questions: [
+      { question: "What does 'known as of' mean?", options: ["The date of the service", "The transaction-time instant the answer is computed against", "The expiry date of a token", "The date the document was published"], answer: 1, explain: "It is the transaction-time instant. Changing it reconstructs what the system believed then." },
+      { question: "What is a service date?", options: ["The date a row was inserted", "The valid-time date a question is about", "The date of the last deployment", "The first day of the plan year"], answer: 1, explain: "The service date is the valid-time date, for example the day a visit happened." },
+      { question: "Which property makes valid_to exclusive?", options: ["It is a legal rule", "Half-open intervals keep adjacent periods from overlapping", "It saves storage", "It is required by pgvector"], answer: 1, explain: "[from, to) lets one period end on the day the next begins without a conflict." },
+      { question: "What does 'supersedes' link?", options: ["A member to a plan", "A new version to the version it replaces", "A document to a chunk", "A token to a user"], answer: 1, explain: "supersedes_fact_id points at the replaced row, so the chain of versions is explicit." },
+      { question: "What is a rejected edge?", options: ["An edge that was deleted", "A candidate edge that failed the temporal join, with a reason", "An edge with a bad signature", "A duplicate document"], answer: 1, explain: "Rejected edges show why a path was not used, for example expired or not_yet_effective." },
+      { question: "Which predicate is functional for the purpose of conflicts?", options: ["in_network_with", "includes_benefit", "enrolled_in", "Every predicate"], answer: 2, explain: "A member is enrolled in one plan at a time. Overlapping enrolments in two plans conflict." },
+      { question: "What is identity resolution in this project?", options: ["Guessing the most likely member", "Mapping a reference to exactly one entity, or reporting ambiguity", "Creating new members automatically", "Encrypting names"], answer: 1, explain: "When a reference matches two records the answer is ambiguous, not a guess." },
+      { question: "What is a pseudonymous ID?", options: ["A name written backwards", "An identifier with no name attached, kept after erasure", "A password", "A document version"], answer: 1, explain: "M-1001 says nothing about who the person is, so history can remain after erasure." },
+    ],
+  },
+  tools: {
+    title: "Tools & Frameworks",
+    questions: [
+      { question: "Which library runs the question workflow as a graph?", options: ["Celery", "LangGraph", "Airflow", "Kubernetes"], answer: 1, explain: "app/workflows/temporal_query_graph.py builds the LangGraph StateGraph." },
+      { question: "Where is the pgvector index defined?", options: ["In the React code", "In app/db/schema.sql (HNSW on chunks.embedding)", "In nginx.conf", "In the Bicep file"], answer: 1, explain: "The schema creates the vector column and the HNSW index with cosine operators." },
+      { question: "What is the role of nginx in the UI container?", options: ["Runs the database", "Serves the built UI and proxies /api/control and /api/data", "Trains the embeddings", "Signs tokens"], answer: 1, explain: "frontend/nginx.conf maps the two API prefixes to the two services." },
+      { question: "Which library encrypts member identifiers?", options: ["bcrypt", "cryptography (Fernet)", "PyJWT", "hashlib alone"], answer: 1, explain: "app/security/erasure.py uses Fernet for field encryption and key wrapping." },
+      { question: "Why is the Ask page's bar chart drawn with SVG and no chart library?", options: ["Charts are forbidden", "The intervals are simple rectangles, so a library adds nothing", "SVG is faster in Python", "The browser cannot draw charts"], answer: 1, explain: "The timeline and path graph are a few rectangles and lines. Plain SVG keeps the bundle small." },
+      { question: "Which tool takes the screenshots for the README?", options: ["Selenium", "Playwright", "Cypress", "wkhtmltopdf"], answer: 1, explain: "scripts/take_screenshots.py drives Chromium with Playwright." },
+      { question: "What does FastAPI generate that Swagger displays?", options: ["Database schema", "The OpenAPI document at /openapi.json", "A Bicep template", "The Docker image"], answer: 1, explain: "The summaries, descriptions, tags and responses come from the route decorators and Pydantic models." },
+      { question: "Which embedding model is the Azure target?", options: ["text-embedding-ada-002", "text-embedding-3-large with dimensions 1536", "all-MiniLM-L6-v2", "gpt-4o-mini"], answer: 1, explain: "The Azure flag requests text-embedding-3-large at 1536 dimensions to match the column." },
+    ],
+  },
+  code: {
+    title: "Explain the Code",
+    questions: [
+      { question: "Which file decides whether two facts conflict?", options: ["app/security/access.py", "app/temporal/conflicts.py", "frontend/src/App.jsx", "app/db/migrate.py"], answer: 1, explain: "detect_conflicts groups functional predicates and checks overlapping valid time." },
+      { question: "Which node runs first in the LangGraph workflow?", options: ["answer", "audit", "identity", "retrieval"], answer: 2, explain: "The entry point is identity. Halts jump straight to answer." },
+      { question: "What happens when the access scope check fails?", options: ["The workflow retries", "The workflow halts with scope_denied and no evidence, then audits", "The member's name is shown", "The request is cached"], answer: 1, explain: "The answer node is reached through the halt route, and the audit node still writes a row." },
+      { question: "Where is the temporal join test implemented?", options: ["app/temporal/model.py join_rejection()", "app/ui/Ask.jsx", "app/db/seed.py", "scripts/run_eval.py"], answer: 0, explain: "join_rejection checks recorded and valid time and returns the reason an edge cannot join." },
+      { question: "Why does the traversal run twice?", options: ["To warm the cache", "Once as known at the query time and once now, for the current corrected view", "To check the database twice", "Because Azure requires it"], answer: 1, explain: "The two runs give the answer as known and the answer now, and the UI shows both." },
+      { question: "How does a correction keep the old version?", options: ["It copies the table", "It inserts a new row and closes the old row's recorded_to", "It updates valid_from in place", "It writes to the audit table only"], answer: 1, explain: "db/pg_ledger.py inserts the new version and closes the target in one transaction." },
+      { question: "What does the audit row store about the question?", options: ["The full question text", "A SHA-256 of the question", "The member's name", "The answer text"], answer: 1, explain: "The audit stores a hash, so the trail cannot leak what was asked." },
+      { question: "Which file prevents editing a recorded fact in PostgreSQL?", options: ["docker-compose.yml", "app/db/schema.sql (guard_temporal_facts trigger)", "nginx.conf", "frontend/src/api.js"], answer: 1, explain: "The trigger rejects deletes and any update other than closing recorded_to once." },
+    ],
+  },
+};

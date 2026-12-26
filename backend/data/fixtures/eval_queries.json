@@ -1,0 +1,245 @@
+{
+  "_notice": "SYNTHETIC evaluation set. expected values were derived by hand from ledger_seed.json and are used by scripts/run_eval.py.",
+  "queries": [
+    {
+      "id": "EQ-01",
+      "principal": "ms-rivera",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-02",
+      "principal": "ms-rivera",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-02-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-03",
+      "principal": "ms-rivera",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-02-15",
+      "known_as_of": "2025-02-01T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-04",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-01-15",
+      "known_as_of": "2025-02-01T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-05",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-01-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-06",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1002",
+      "provider_id": "PRV-102",
+      "valid_at": "2026-03-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-07",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1002",
+      "provider_id": "PRV-102",
+      "valid_at": "2026-08-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-08",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-201",
+      "valid_at": "2025-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-09",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1002",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-03-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-10",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1002",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-10-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-11",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1003",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-07-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "conflict_unresolved"
+    },
+    {
+      "id": "EQ-12",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1003",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-05-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-13",
+      "principal": "ms-rivera",
+      "type": "in_network",
+      "member_id": "M-1003",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-05-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "scope_denied"
+    },
+    {
+      "id": "EQ-14",
+      "principal": "pr-lopez",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "scope_denied"
+    },
+    {
+      "id": "EQ-15",
+      "principal": "ca-khan",
+      "type": "benefit_coverage",
+      "member_id": "M-1001",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "covered"
+    },
+    {
+      "id": "EQ-16",
+      "principal": "ca-khan",
+      "type": "benefit_coverage",
+      "member_id": "M-1002",
+      "benefit_id": "BEN-PCP",
+      "valid_at": "2025-03-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "covered"
+    },
+    {
+      "id": "EQ-17",
+      "principal": "ca-khan",
+      "type": "benefit_coverage",
+      "member_id": "M-1001",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-02-15",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_covered"
+    },
+    {
+      "id": "EQ-18",
+      "principal": "ca-khan",
+      "type": "authorization",
+      "member_id": "M-1004",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-07-01",
+      "known_as_of": "2025-06-15T00:00:00Z",
+      "expected": "authorized"
+    },
+    {
+      "id": "EQ-19",
+      "principal": "ca-khan",
+      "type": "authorization",
+      "member_id": "M-1004",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-07-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_authorized"
+    },
+    {
+      "id": "EQ-20",
+      "principal": "ca-khan",
+      "type": "authorization",
+      "member_id": "M-1002",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-03-01",
+      "known_as_of": "2025-03-01T00:00:00Z",
+      "expected": "authorized"
+    },
+    {
+      "id": "EQ-21",
+      "principal": "ca-khan",
+      "type": "authorization",
+      "member_id": "M-1002",
+      "benefit_id": "BEN-PT",
+      "valid_at": "2025-03-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_authorized"
+    },
+    {
+      "id": "EQ-22",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2025-03-10",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "in_network"
+    },
+    {
+      "id": "EQ-23",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-101",
+      "valid_at": "2024-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    },
+    {
+      "id": "EQ-24",
+      "principal": "ca-khan",
+      "type": "in_network",
+      "member_id": "M-1001",
+      "provider_id": "PRV-202",
+      "valid_at": "2025-06-01",
+      "known_as_of": "2026-12-26T00:00:00Z",
+      "expected": "not_in_network"
+    }
+  ]
+}

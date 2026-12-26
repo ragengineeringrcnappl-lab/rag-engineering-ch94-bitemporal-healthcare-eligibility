@@ -1,0 +1,25 @@
+{
+  "_notice": "SYNTHETIC DATA ONLY. Every member, plan, provider and benefit here is invented for teaching. No real health information.",
+  "tenant_id": "health-plan-main",
+  "members": [
+    {"entity_id": "M-1001", "name": "Synthetic Member Alpha", "aliases": [["EDI-834", "EDI-A-7781"]]},
+    {"entity_id": "M-1002", "name": "Synthetic Member Bravo", "aliases": [["EDI-834", "EDI-B-1200"]]},
+    {"entity_id": "M-1003", "name": "Synthetic Member Charlie", "aliases": [["EDI-834", "EDI-DUP-55"]]},
+    {"entity_id": "M-1004", "name": "Synthetic Member Delta", "aliases": [["EDI-834", "EDI-D-3310"]]},
+    {"entity_id": "M-1005", "name": "Synthetic Member Echo", "aliases": [["EDI-834", "EDI-DUP-55"]]}
+  ],
+  "plans": [
+    {"entity_id": "PLN-GOLD-2025", "name": "Synthetic Gold PPO"},
+    {"entity_id": "PLN-SILVER-HMO", "name": "Synthetic Silver HMO"}
+  ],
+  "providers": [
+    {"entity_id": "PRV-101", "name": "Northgate Family Clinic (synthetic)", "aliases": [["PROVIDER-DIR", "NORTHGATE FAMILY CLINIC"]]},
+    {"entity_id": "PRV-102", "name": "Harbor Cardiology Group (synthetic)", "aliases": [["PROVIDER-DIR", "HARBOR CARDIOLOGY GROUP"]]},
+    {"entity_id": "PRV-201", "name": "Riverside Clinic North (synthetic)", "aliases": [["PROVIDER-DIR", "RIVERSIDE CLINIC"]]},
+    {"entity_id": "PRV-202", "name": "Riverside Clinic South (synthetic)", "aliases": [["PROVIDER-DIR", "RIVERSIDE CLINIC"]]}
+  ],
+  "benefits": [
+    {"entity_id": "BEN-PCP", "name": "Primary care visits"},
+    {"entity_id": "BEN-PT", "name": "Physical therapy"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_notice": "SYNTHETIC benefit documents written for teaching. They are not a real plan's summary of benefits.",
+  "documents": [
+    {"doc_id": "SPD-GOLD-2025", "title": "Synthetic Gold PPO summary of benefits 2025", "version": 1, "effective_from": "2025-01-01", "effective_to": "2026-01-01", "access_scope": "benefit-public",
+     "text": "The Synthetic Gold PPO plan covers primary care visits. Members pay a copay of 25 dollars per primary care visit after the annual deductible is met. In-network providers are paid at the negotiated rate. Physical therapy is covered for up to 30 visits per calendar year when the member is enrolled in an active plan year. Coverage begins on the enrollment effective date shown on the member's enrollment record. Retroactive changes to enrollment dates are reflected in the enrollment record, not in this summary."},
+    {"doc_id": "SPD-GOLD-2026", "title": "Synthetic Gold PPO summary of benefits 2026", "version": 1, "effective_from": "2026-01-01", "effective_to": null, "access_scope": "benefit-public",
+     "text": "For plan year 2026 the Synthetic Gold PPO primary care copay is 20 dollars per visit for in-network providers. Physical therapy visits are covered for up to 40 visits per calendar year. Providers must be listed in the network directory effective on the date of service. A provider that is not yet effective or has expired in the directory is out of network for that date."},
+    {"doc_id": "SPD-SILVER-HMO-2025", "title": "Synthetic Silver HMO summary of benefits 2025", "version": 1, "effective_from": "2025-01-01", "effective_to": "2026-01-01", "access_scope": "benefit-public",
+     "text": "The Synthetic Silver HMO requires a referral from the member's primary care provider for specialist visits. Primary care visits carry a copay of 15 dollars. Only providers in the Silver HMO network are covered, except for emergency care. Physical therapy is not covered under this plan year without prior authorization."},
+    {"doc_id": "NET-RULES-V3", "title": "Synthetic network access rules, version 3", "version": 3, "effective_from": "2024-07-01", "effective_to": "2026-07-01", "access_scope": "network",
+     "text": "Network access rules: a provider is in network for a member only when a directory record links the provider to the member's plan for the date of service. Directory records carry an effective start and an optional end. Records that have not yet started, or that ended before the date of service, do not establish network status. Provider relations must record corrections with the effective dates they apply to."},
+    {"doc_id": "MEMBER-NOTICE-M1001", "title": "Synthetic member notice for Member Alpha", "version": 1, "effective_from": "2025-01-01", "effective_to": null, "access_scope": "member:M-1001",
+     "text": "Member Alpha: your enrollment in the Synthetic Gold PPO was recorded with an effective date that was later corrected. If you believe a visit was billed on a date when you were not enrolled, contact member services with the date of service."}
+  ]
+}

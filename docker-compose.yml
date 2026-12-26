@@ -1,0 +1,129 @@
+# Chapter 94 — Healthcare Eligibility and Coverage History Explorer (bitemporal RAG).
+# One command: `docker compose up --build`
+# Services: postgres (pgvector) -> migrate (schema + seed, one-shot) -> control-plane + data-plane -> frontend (nginx)
+# UI:            http://localhost:8203
+# Control API:   http://localhost:8106/docs      (Swagger)   /openapi.json
+# Data API:      http://localhost:8107/docs      (Swagger)   /openapi.json
+# Postgres:      localhost:5443 (user/password/db: eligibility, see .env.example)
+name: chapter94-bitemporal
+
+x-backend-env: &backend-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-eligibility}:${POSTGRES_PASSWORD:-eligibility}@postgres:5432/${POSTGRES_DB:-eligibility}
+  IDENTITY_SECRET: ${IDENTITY_SECRET:-change-me}
+  KEY_ENCRYPTION_SECRET: ${KEY_ENCRYPTION_SECRET:-change-me}
+  ALIAS_PEPPER: ${ALIAS_PEPPER:-change-me}
+  SERVICE_SECRET: ${SERVICE_SECRET:-change-me}
+  DEMO_IDENTITY_ENABLED: ${DEMO_IDENTITY_ENABLED:-true}
+  TOKEN_TTL_SECONDS: ${TOKEN_TTL_SECONDS:-3600}
+  FIXTURES_DIR: /app/data/fixtures
+  EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-local-hash-1536}
+  EMBEDDING_DIMENSIONS: "1536"
+  FF_AZURE_EMBEDDINGS_ENABLED: ${FF_AZURE_EMBEDDINGS_ENABLED:-false}
+  FF_AZURE_CHAT_ENABLED: ${FF_AZURE_CHAT_ENABLED:-false}
+  FF_GRAPH_ENGINE_ENABLED: ${FF_GRAPH_ENGINE_ENABLED:-true}
+  FF_CRYPTO_ERASURE_ENABLED: ${FF_CRYPTO_ERASURE_ENABLED:-true}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+  AZURE_EMBEDDING_DEPLOYMENT: ${AZURE_EMBEDDING_DEPLOYMENT:-text-embedding-3-large}
+  AZURE_CHAT_DEPLOYMENT: ${AZURE_CHAT_DEPLOYMENT:-gpt-4o-mini}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eligibility}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eligibility}
+      POSTGRES_DB: ${POSTGRES_DB:-eligibility}
+    ports:
+      - "5443:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eligibility} -d ${POSTGRES_DB:-eligibility}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Builds the backend image once (tag chapter94-backend:latest). The other Python services reuse it.
+  migrate:
+    build:
+      context: ./backend
+    image: chapter94-backend:latest
+    command: ["python", "-m", "app.db.migrate"]
+    environment:
+      <<: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  control-plane:
+    image: chapter94-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.control_plane.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *backend-env
+      SERVICE_NAME: control-plane
+    ports:
+      - "8106:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  data-plane:
+    image: chapter94-backend:latest
+    pull_policy: never
+    command: ["uvicorn", "app.data_plane.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *backend-env
+      SERVICE_NAME: data-plane
+      INGEST_ON_START: ${INGEST_ON_START:-true}
+    ports:
+      - "8107:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8203:80"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+  # Test runner. Unit tests always; live tests run against the running stack (LIVE_STACK=1).
+  # Run with: docker compose --profile test run --rm tests
+  tests:
+    image: chapter94-backend:latest
+    pull_policy: never
+    profiles: ["test"]
+    command: ["pytest", "-q"]
+    environment:
+      <<: *backend-env
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      LIVE_STACK: "1"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+volumes:
+  pgdata:
